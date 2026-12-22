@@ -140,7 +140,8 @@ Expected response `data`:
     "device.content.setPolicy": { "supported": true },
     "device.content.clear": { "supported": true },
     "device.telemetry.captureScreen": { "supported": true },
-    "device.display.setOnOffTimer": { "supported": true }
+    "device.display.setOnOffTimer": { "supported": true },
+    "device.firmware.update": { "supported": true }
   }
 }
 ```
@@ -171,7 +172,7 @@ await tos.device(deviceId).sendCommand("device.content.setPolicy", {
         id: "lobby",
         name: "Lobby",
         items: [
-          { type: "image", url: "https://cdn.example.com/promo.jpg", duration: 8000 },
+          { type: "image", url: "https://cdn.example.com/promo.jpg", durationMs: 8000 },
           { type: "video", url: "https://cdn.example.com/loop.mp4" }
         ]
       }
@@ -232,8 +233,8 @@ It covers:
 Current surface:
 
 ```ts
-# No public tomorrow.transitions.* command yet
-# Transitions run automatically during policy playback
+// No public tomorrow.transitions.* command yet
+// Transitions run automatically during policy playback
 device.content.setPolicy
 ```
 
@@ -248,8 +249,8 @@ CMS apps upload and register media; the player downloads, verifies and activates
 Example CMS flow:
 
 ```ts
-# Upload / register media through the TomorrowOS CMS server
-# then reference absolute media URLs inside playlist items
+// Upload / register media through the TomorrowOS CMS server
+// then reference absolute media URLs inside playlist items
 
 await tos.playlists.savePlaylist({
   name: "Promo",
@@ -257,7 +258,7 @@ await tos.playlists.savePlaylist({
     {
       type: "video",
       url: "https://cms.example.com/media/promo.mp4",
-      duration: 15000
+      durationMs: 15000
     }
   ]
 })
@@ -278,8 +279,8 @@ Important behaviours:
 Current surface:
 
 ```ts
-# CMS media routes + playlist publish
-# Device applies assets through:
+// CMS media routes + playlist publish
+// Device applies assets through:
 device.content.setPolicy
 device.content.clear
 ```
@@ -307,12 +308,12 @@ tos.pairing.verify(code)
 tos.pairing.unpair(deviceId)
 tos.pushLatestPolicyToDevice(deviceId)
 
-# WebSocket messages
+// WebSocket messages
 device.hello
 device.resume
 device.ping / device.pong
 
-# In-process SDK events (tos.on), not WebSocket messages
+// In-process SDK events (tos.on), not WebSocket messages
 device.online
 device.offline
 device.heartbeat
@@ -367,6 +368,7 @@ Current methods:
 ```ts
 device.display.setOnOffTimer
 device.power.reboot
+device.firmware.update
 ```
 
 Notes:
@@ -374,6 +376,7 @@ Notes:
 - `setOnOffTimer` uses daily `HH:mm` times (`turnOnAt` / `turnOffAt` must differ)
 - When active, the panel can mute / unmute on schedule while the device stays connected
 - `device.power.reboot` asks the device to reboot and resume afterwards where supported
+- `device.firmware.update` triggers a remote firmware upgrade with progress reporting where supported by the host/device
 - Display control is often model / firmware dependent — always check `device.info.getCapabilities` first
 
 ## Network API
@@ -385,10 +388,10 @@ There is no separate `device.network.*` command set yet. Connectivity is observe
 Current surface:
 
 ```ts
-tos.listDevices()              # includes online / offline state
-device.ping / device.pong      # WebSocket heartbeat
+tos.listDevices()              // includes online / offline state
+device.ping / device.pong      // WebSocket heartbeat
 
-# In-process SDK events (tos.on), not WebSocket messages
+// In-process SDK events (tos.on), not WebSocket messages
 device.online
 device.offline
 device.heartbeat
@@ -458,7 +461,7 @@ const caps = capsResult.data.capabilities
 const playlist = await tos.playlists.savePlaylist({
   name: "Lobby",
   items: [
-    { type: "image", url: "https://cdn.example.com/promo.jpg", duration: 8000 },
+    { type: "image", url: "https://cdn.example.com/promo.jpg", durationMs: 8000 },
     { type: "video", url: "https://cdn.example.com/loop.mp4" }
   ]
 })
@@ -505,5 +508,6 @@ This API overview reflects the **shipped command surface** used by TomorrowOS ap
 | `device.content.clear` | Clear content / return to fallback |
 | `device.power.reboot` | Reboot the device |
 | `device.display.setOnOffTimer` | Daily panel on/off (mute) schedule |
+| `device.firmware.update` | Remote firmware upgrade with progress reporting |
 | `device.telemetry.captureScreen` | Screenshot capture |
 
