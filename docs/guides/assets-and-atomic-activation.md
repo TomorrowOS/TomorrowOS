@@ -12,7 +12,7 @@ CMS upload / register
   → player download / cache / play
 ```
 
-This guide describes that **shipped** flow in `@tomorrowos/sdk` and the TomorrowOS players (Tizen / BrightSign), not a fictional Asset SDK.
+This guide describes that **shipped** flow in `@tomorrowos/sdk` and the TomorrowOS players (Tizen / BrightSign / Windows / Android 14 (NovaStar)), not a fictional Asset SDK.
 
 ## Why asset handling matters
 
@@ -80,7 +80,7 @@ Routes:
   "type": "video",
   "url": "https://res.cloudinary.com/demo/video/upload/promo.mp4",
   "name": "promo.mp4",
-  "duration": 15000,
+  "durationMs": 15000,
   "contentHash": "optional-sha256-or-etag"
 }
 ```
@@ -189,7 +189,7 @@ Screens should keep playing when the CMS is unreachable:
 
 ## Storage pressure and cleanup
 
-Current players prune / manage cache indexes as new policies arrive and downloads complete. Behaviour is implementation-defined per platform (Tizen file APIs, BrightSign storage, etc.).
+Current players prune / manage cache indexes as new policies arrive and downloads complete. Behaviour is implementation-defined per platform (Tizen file APIs, BrightSign storage, Windows local storage, Android 14 (NovaStar) storage, etc.).
 
 There is **no** public `assets.getStorage()` / `assets.cleanup()` method yet. Cleanup must not delete:
 
@@ -238,7 +238,7 @@ await tos.playlists.savePlaylist({
     {
       type: "video",
       url: "https://cms.example.com/uploads/promo.mp4",
-      duration: 15000
+      durationMs: 15000
     }
   ]
 })

@@ -2,7 +2,7 @@
 
 This guide is for developers building a CMS, integrating TomorrowOS into an existing app, or extending the Control Panel on top of `@tomorrowos/sdk`.
 
-It describes **what exists today**: the Node CMS SDK, the WebSocket / HTTP wire protocol, and the Tizen / BrightSign players — not a future client runtime API.
+It describes **what exists today**: the Node CMS SDK, the WebSocket / HTTP wire protocol, and the Tizen / BrightSign / Windows / Android 14 (NovaStar) players — not a future client runtime API.
 
 For product-level context, see `docs/guides/beginners-guide.md`. For the full command list, see `docs/api/overview.md`.
 
@@ -30,7 +30,7 @@ Your CMS (@tomorrowos/sdk)
   HTTP: pairing, playlists, media, Control Panel
   WebSocket: device.* commands + uplink (ping, logs, hello)
         ↕
-TomorrowOS player (Tizen / BrightSign)
+TomorrowOS player (Tizen / BrightSign / Windows / Android 14 (NovaStar))
   caches media, plays policy, reports capabilities
 ```
 
@@ -133,7 +133,7 @@ const caps = capsResult.data.capabilities
 const playlist = await tos.playlists.savePlaylist({
   name: "Lobby",
   items: [
-    { type: "image", url: "https://cdn.example.com/promo.jpg", duration: 8000 },
+    { type: "image", url: "https://cdn.example.com/promo.jpg", durationMs: 8000 },
     { type: "video", url: "https://cdn.example.com/loop.mp4" }
   ]
 })
@@ -235,7 +235,7 @@ await tos.device(deviceId).sendCommand("device.content.setPolicy", {
         id: "lobby",
         name: "Lobby",
         items: [
-          { type: "image", url: "https://cdn.example.com/promo.jpg", duration: 8000 },
+          { type: "image", url: "https://cdn.example.com/promo.jpg", durationMs: 8000 },
           { type: "video", url: "https://cdn.example.com/loop.mp4" }
         ]
       }
@@ -342,13 +342,15 @@ Wire methods:
 ```txt
 device.display.setOnOffTimer
 device.power.reboot
+device.firmware.update
 ```
 
 Notes:
 
 - Timer uses daily `HH:mm`; `turnOnAt` / `turnOffAt` must differ  
 - Often model / firmware dependent — check capabilities first  
-- There is no shipped `device.display.power("off")` brightness/volume API today  
+- `device.firmware.update` triggers a remote firmware update with progress reporting where supported  
+- There is no shipped `device.display.power("off")`, brightness, or volume API today  
 
 ## Telemetry
 
@@ -394,6 +396,7 @@ device.ping / device.pong // WebSocket heartbeat
 | `device.content.clear` | Clear content / brand idle |
 | `device.power.reboot` | Reboot |
 | `device.display.setOnOffTimer` | Daily on/off (mute) schedule |
+| `device.firmware.update` | Remote firmware update with progress reporting |
 | `device.telemetry.captureScreen` | Screenshot |
 
 Uplink-only (player → CMS): `device.ping`, `device.hello`, `device.resume`. `device.log` is optional.

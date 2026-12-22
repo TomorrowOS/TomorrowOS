@@ -31,7 +31,7 @@ You build the product, workflows and customer experience while TomorrowOS provid
 ## What it handles
 
 - **Device pairing and communication** — activate a screen, keep it connected 
-- **Content and playlist management** — upload, assets, scheduling, 
+- **Content and playlist management** — upload, assets, scheduling
 - **Playback policies** — what plays, when, under what conditions
 - **Commands and events** — reboot, screenshot, runtime telemetry back
 - **Offline playback and recovery** — content running when the network doesn't
@@ -88,30 +88,42 @@ Your CMS must be reachable from the panel (public HTTPS in production, or a LAN 
 ## How it works
 
 ```
-┌───────────────────────────────────────────────────┐
-│  Your product                                     │
-│  CMS · App · Workflow · Data                      │
-└─────────────────────────┬─────────────────────────┘
-                          │
-┌─────────────────────────▼─────────────────────────┐
-│  TomorrowOS Server SDK and APIs                   │
-│  Devices · Content · Policies · Commands          │
-└─────────────────────────┬─────────────────────────┘
-                          │
-┌─────────────────────────▼─────────────────────────┐
-│  TomorrowOS Player Runtime                        │
-│  Playback · Storage · Offline operation           │
-└─────────────────────────┬─────────────────────────┘
-                          │
-┌─────────────────────────▼─────────────────────────┐
-│  Supported screen platforms                       │
-│  Samsung Tizen · BrightSign · Windows 11 Pro x64  │
-└───────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────┐
+│  Your product                                             │
+│  CMS · App · Workflow · Data                              │
+└─────────────────────────────┬─────────────────────────────┘
+                              │
+┌─────────────────────────────▼─────────────────────────────┐
+│  TomorrowOS Server SDK and APIs                           │
+│  Devices · Content · Policies · Commands                  │
+└─────────────────────────────┬─────────────────────────────┘
+                              │
+┌─────────────────────────────▼─────────────────────────────┐
+│  Platform Host                                            │
+│  Samsung Tizen · Windows 11 Pro x64 · Android 14 (NovaStar)│
+│  Native APIs · Storage · Watchdog · Installer             │
+└─────────────────────────────┬─────────────────────────────┘
+                              │ loads
+┌─────────────────────────────▼─────────────────────────────┐
+│  TomorrowOS Application Runtime                           │
+│  App loading · Manifest · Updates · Recovery              │
+└─────────────────────────────┬─────────────────────────────┘
+                              │ opens
+┌─────────────────────────────▼─────────────────────────────┐
+│  Built-in Player  or  Third-party Application             │
+│  Playback · Offline cache · CMS / custom workflows        │
+└─────────────────────────────┬─────────────────────────────┘
+                              │
+┌─────────────────────────────▼─────────────────────────────┐
+│  Device hardware                                          │
+└───────────────────────────────────────────────────────────┘
 ```
+
+> **Note on BrightSign:** BrightSign currently ships using the standalone Player architecture (without the Host + Runtime layer). Host + Runtime support for BrightSign is in development.
 
 Your application decides **what** should happen. TomorrowOS handles **how** it happens across every supported screen environment.
 
-The Player follows a stable specification. That spec is the contract: as long as a platform implements it, your application code doesn't change when you add hardware.
+The Host, Runtime, and Player follow stable contracts: as long as a platform implements them, your CMS or signage application doesn't change when you add hardware.
 
 ## Supported platforms
 
@@ -123,13 +135,13 @@ Support is version-specific and only listed here once it's confirmed on real har
 | Samsung Tizen | Tizen 6.5 and 7.0 | Supported |
 | BrightSign | Series 3–6 | Supported |
 | Windows | Windows 11 Pro x64 | Supported |
-| Android | — | Planned |
+| Android 14 (NovaStar) | Android 14 | In validation |
 | LG webOS | — | Planned |
 <!-- PLATFORM_COMPATIBILITY_END -->
 
 ## What you can build
 
-TomorrowOS is unopinionated about your product as we are purely the foundation for your to build on.
+TomorrowOS is unopinionated about your product as we are purely the foundation for you to build on.
 
 | Use case | Example |
 | --- | --- |
@@ -176,17 +188,17 @@ TomorrowOS is an actively developed open-source digital signage foundation.
 
 | Component | Version | Status |
 | --- | --- | --- |
-| Server SDK | 1.1.8 | Released |
-| Player — Samsung Tizen | 1.0.0 | Supported |
-| Player — BrightSign | 1.0.0 | Supported |
-| Player — Windows | 1.0.0 | Supported |
-| Application Runtime | Developer preview | In development |
-| Android / NovaStar | — | In development / validation |
+| Server SDK | 1.2.8 | Released |
+| Application Runtime | 1.2.7 | Released |
+| Host + Player — Samsung Tizen | 1.2.0 | Supported |
+| Host + Player — Windows | 1.0.0 | Supported |
+| Player — BrightSign | 1.0.0 | Supported (standalone; Host + Runtime in development) |
+| Host + Player — Android 14 (NovaStar) | — | In validation |
 | LG webOS | — | Planned |
 
 Platform support is model- and firmware-dependent. Check the compatibility documentation before production deployment.
 
-The SDK, Player and Application Runtime have separate development lifecycles. APIs and capabilities may continue to evolve.
+The SDK, Hosts, Application Runtime, and Players have separate development lifecycles. APIs and capabilities may continue to evolve.
 
 We welcome developers, CMS providers, hardware manufacturers and integrators to help shape the project.
 
