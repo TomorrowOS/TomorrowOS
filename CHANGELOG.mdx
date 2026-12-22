@@ -2,18 +2,185 @@
 
 All notable changes to TomorrowOS are documented in this file.
 
-TomorrowOS ships two versioned surfaces:
+TomorrowOS ships four versioned surfaces:
 
 | Surface | Package / artifact | Current version |
 | --- | --- | --- |
-| **TomorrowOS SDK** | `@tomorrowos/sdk` (npm) | 1.1.8 |
-| **Player app** | Tizen `.wgt` + BrightSign + Windows | 1.0.0 (+ Windows player) |
+| **TomorrowOS SDK** | `@tomorrowos/sdk` (npm) | 1.2.8 |
+| **Host app** | Tizen `.wgt` + NovaStar APK + Windows | Tizen and NovaStar 1.2.0; Windows 1.0.0 |
+| **Runtime** | Remote package from `https://tmr.sh/runtime` | 1.2.7 |
+| **Player app** | Built-in app in Tizen `.wgt` and NovaStar APK; BrightSign + Windows | Same as Host app (1.2.0); BrightSign and Windows 1.0.0 |
 
 Versioning notes:
 
 - The **player** uses one product version across supported platforms (Tizen, BrightSign, and Windows). New platforms join the same line (for example 1.1), rather than starting a separate `webos-1.0`.
+- The **host** uses one product version across Tizen and NovaStar. A platform-only fix can move that platform's patch number on its own.
 - The **SDK** follows its own semver on npm and may move faster than the player.
 - Pin SDK versions in production.
+
+---
+
+## 2026-12-23 — Runtime 1.2.7
+
+**Runtime:** **1.2.7**
+
+### Runtime 1.2.7
+
+- Added an example placeholder in `runtime/source-setup.js` and `runtime/platform-bridge.js`
+- Added `NOTICE` and reconciled Apache 2.0 licensing wording in `README.md`
+
+---
+
+## 2026-12-17 — Host 1.2.0
+
+**Host:** Tizen and NovaStar **1.2.0**
+
+### Host 1.2.0
+
+- Tizen and NovaStar share this version, and they ship the same built-in app
+- The built-in app reaches the device only through the host: playback, reboot, screenshot, firmware update, power schedule, and files
+- New host file API `builtinFiles` for the built-in app's own downloads, under `downloads/tomorrowos`
+- Tizen image-to-video: the host waits until AVPlay has started before the app hides the image, so the handoff no longer flashes black
+- Built-in playlist changes keep the current item playing while the next playlist downloads, keep the idle screen up until the first item is ready, and drop a playback call once a newer one has replaced it
+- Widget and web items appear without a fade. A video stays on screen until the widget has painted
+- NovaStar Android `versionCode` is 2 (`versionName` 1.2.0)
+
+---
+
+## 2026-12-16 — Host 1.1.1
+
+**Host:** Tizen **1.1.1**
+
+### Host 1.1.1
+
+- Tizen host: a single video looping in a third-party app no longer flashes black between loops
+- The previous clip is held on its last frame and stopped before the next clip opens, so the two AVPlay players do not compete for the decoder. The stopped player stays available for the next loop
+- A player left in a busy state is returned to idle before `open()`
+- The still frame is released before the new clip plays, so the new clip is the one drawn on the shared video plane
+- Device info reported by the host includes the saved screen orientation
+
+---
+
+## 2026-12-12 — SDK 1.2.8
+
+**SDK:** `@tomorrowos/sdk` **1.2.8**
+
+### SDK 1.2.8
+
+- Fixed portrait screenshot orientation handling
+- Updated dependencies across the SDK and starter templates (`ws`, `cross-spawn`, `fast-xml-parser`, `semver`, `next`, `source-map-js`)
+
+---
+
+## 2026-12-11 — SDK 1.2.6
+
+**SDK:** `@tomorrowos/sdk` **1.2.6**
+
+### SDK 1.2.6
+
+- Modified portrait screenshot display
+
+---
+
+## 2026-12-08 — Host 1.1.0 (NovaStar)
+
+**Host:** NovaStar **1.1.0**
+
+### Host 1.1.0 (NovaStar)
+
+- First NovaStar Android host release, shipped as an APK with the built-in app
+- Native bridge with a method registry for device, file, player, network, and screen capture calls
+- Video layer on NovaStar Android, with the built-in app's playback commands routed through the host
+- Local content server for widget and web items
+- Runtime address screen, defaulting to `https://tmr.sh/runtime`
+- Boot receiver starts the host after the device restarts
+
+---
+
+## 2026-12-04 — SDK 1.2.2
+
+**SDK:** `@tomorrowos/sdk` **1.2.2**
+
+### SDK 1.2.2
+
+- Excluded local `node_modules`, `.env`, and runtime `data/` from npm packages
+- Stopped tracking runtime SQLite database files and shipped starter `.gitignore` rules through `npm pack`
+- Documented `PAIRING_CODE_SECRET` in starter `.env.example` files and aligned starter template versions
+
+---
+
+## 2026-12-03 — Runtime 1.2.5
+
+**Runtime:** **1.2.5**
+
+### Runtime 1.2.5
+
+- Added remote firmware upgrade handling (`runtime/cms-commands.js` and `runtime/platform-bridge.js`)
+
+---
+
+## 2026-12-03 — SDK 1.2.0
+
+**SDK:** `@tomorrowos/sdk` **1.2.0**
+
+### SDK 1.2.0
+
+- Added remote firmware upgrade functionality
+
+---
+
+## 2026-12-03 — Host 1.1.0
+
+**Host:** Tizen **1.1.0**
+
+### Host 1.1.0
+
+- Tizen host: added remote firmware upgrade (`device.firmware.update`) via Samsung `systemcontrol.updateFirmware` with progress reporting
+- Exposed `firmwareUpdate` in host capabilities and `updateFirmware` on `TomorrowOSHost`
+
+---
+
+## 2026-11-28 — Runtime 1.2.4
+
+**Runtime:** **1.2.4**
+
+### Runtime 1.2.4
+
+- Added Apache 2.0 `LICENSE` file
+
+---
+
+## 2026-11-27 — Host 1.0.0 (Windows)
+
+**Host:** Windows **1.0.0**
+
+### Host 1.0.0 (Windows)
+
+- Windows host supported
+
+---
+
+## 2026-11-24 — Runtime 1.2.3
+
+**Runtime:** **1.2.3**
+
+### Runtime 1.2.3
+
+- Added `protocolVersion` to pairing info
+- Removed `guest.names` fallback
+
+---
+
+## 2026-11-20 — Host 1.0.0 (Tizen)
+
+**Host:** Tizen **1.0.0**
+
+### Architecture
+
+- **Host:** the native Tizen shell (`.wgt`). It exposes the `TomorrowOSHost` interface to JavaScript for playback (AVPlay), downloads, files, screenshots, reboot, and power schedules
+- **Runtime:** the layer that pairs the device with the CMS and loads the app set in Application Source. It is served from `https://tmr.sh/runtime` and updates without reinstalling the host
+- **Built-in app:** the default player that ships inside the host. It plays playlists of images, videos, and widgets
+- **Third-party apps:** apps such as MenuZen that run on the same host bridge and use the same playback handoffs as the built-in app
 
 ---
 
@@ -55,6 +222,16 @@ Versioning notes:
 - Control Panel: manage tags, filter screens by tag, and set a rule and schedule on each playlist item
 - Delete a playlist that is not assigned to a screen
 - HTTP routes for the tag catalog, a screen’s tags, and a playback preview of what that screen will play
+
+---
+
+## 2026-10-29 — Runtime 1.2.2
+
+**Runtime:** **1.2.2**
+
+### Runtime 1.2.2
+
+- Initial release of TomorrowOS Runtime
 
 ---
 
