@@ -7,16 +7,28 @@ TomorrowOS ships four versioned surfaces:
 | Surface | Package / artifact | Current version |
 | --- | --- | --- |
 | **TomorrowOS SDK** | `@tomorrowos/sdk` (npm) | 1.2.8 |
-| **Host app** | Tizen `.wgt` + NovaStar APK + Windows | Tizen and NovaStar 1.2.0; Windows 1.0.0 |
+| **Host app** | Tizen `.wgt` + NovaStar APK + Windows | 1.2.0 |
 | **Runtime** | Remote package from `https://tmr.sh/runtime` | 1.2.7 |
-| **Player app** | Built-in app in Tizen `.wgt` and NovaStar APK; BrightSign + Windows | Same as Host app (1.2.0); BrightSign and Windows 1.0.0 |
+| **Player app** | Built-in app in Tizen `.wgt`, NovaStar APK, and Windows; BrightSign | Same as Host app (1.2.0); BrightSign 1.0.0 |
 
 Versioning notes:
 
 - The **player** uses one product version across supported platforms (Tizen, BrightSign, and Windows). New platforms join the same line (for example 1.1), rather than starting a separate `webos-1.0`.
-- The **host** uses one product version across Tizen and NovaStar. A platform-only fix can move that platform's patch number on its own.
+- The **host** uses one product version across Tizen, NovaStar, and Windows. A platform-only fix can move that platform's patch number on its own.
 - The **SDK** follows its own semver on npm and may move faster than the player.
 - Pin SDK versions in production.
+
+---
+
+## 2026-12-24 — Host 1.2.0 (Windows)
+
+**Host:** Windows **1.2.0**
+
+### Host 1.2.0 (Windows)
+
+- Migrated the Windows Host built-in app to the shared `builtinFiles` API, aligning it with Tizen and NovaStar 1.2.0
+- Fixed portrait screenshot capture to output upright images
+- Updated the Windows installer and uninstaller to append an app subfolder on install and preserve the user folder on uninstall
 
 ---
 
