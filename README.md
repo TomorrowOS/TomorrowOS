@@ -100,7 +100,7 @@ Your CMS must be reachable from the panel (public HTTPS in production, or a LAN 
                               │
 ┌─────────────────────────────▼─────────────────────────────┐
 │  Platform Host                                            │
-│  Samsung Tizen · Windows 11 Pro x64 · Android 14 (NovaStar)│
+│  Samsung Tizen · Windows 11 Pro x64 · Android (NovaStar)  │
 │  Native APIs · Storage · Watchdog · Installer             │
 └─────────────────────────────┬─────────────────────────────┘
                               │ loads
@@ -193,7 +193,7 @@ TomorrowOS is an actively developed open-source digital signage foundation.
 | Host + Player — Samsung Tizen | 1.2.0 | Supported |
 | Host + Player — Windows | 1.2.0 | Supported |
 | Player — BrightSign | 1.0.0 | Supported (standalone; Host + Runtime in development) |
-| Host + Player — Android 14 (NovaStar) | — | In validation |
+| Host + Player — Android (NovaStar) | — | In validation |
 | LG webOS | — | Planned |
 
 Platform support is model- and firmware-dependent. Check the compatibility documentation before production deployment.
