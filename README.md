@@ -2,7 +2,21 @@
 
 <p align="center">
   <strong>The open-source foundation for digital signage software.</strong><br />
-  Build a new CMS, connect an existing product, or ship a custom signage<br />experience across supported screen platforms.
+  Build a new CMS, connect an existing product, or ship a custom signage experience across supported screen platforms.
+</p>
+
+<p align="center">
+  <picture>
+    <source
+      media="(min-width: 768px)"
+      srcset="https://github.com/user-attachments/assets/2aedacdd-22f0-4658-b842-0d6e9c37de8a"
+    />
+    <img
+      src="https://github.com/user-attachments/assets/3ed9c530-3814-4715-8d4a-6da66e65e091"
+      alt="TomorrowOS connects your app or CMS to Samsung Tizen, BrightSign and Windows."
+      width="650"
+    />
+  </picture>
 </p>
 
 <p align="center">
